@@ -1,0 +1,72 @@
+[
+  {
+    "id": "irrigation",
+    "title": "Arrosage des agrumes au goutte-à-goutte",
+    "keywords": ["irrigation", "arrosage", "arroser", "eau", "goutte", "dose", "volume", "sqi", "saqi", "nsqi", "lma", "ma", "سقي", "نسقي", "الما", "الماء", "ري", "قطرة"],
+    "fr": "En été, un verger d'agrumes adulte du Souss consomme 4 à 6 mm d'eau par jour, en hiver 1 à 2 mm. Au goutte-à-goutte, mieux vaut des apports fréquents et modérés (tous les 1 à 3 jours) que de gros apports espacés. Le plan de la semaine dans l'onglet Irrigation donne la dose par parcelle, calculée à partir de la vigueur satellite et de l'ET0.",
+    "darija": "ف الصيف، الليمون كيحتاج تقريبا 4 حتى 6 ملم د الما ف النهار، و ف الشتا 1 حتى 2 ملم. بالقطرة، حسن تسقي شوية شوية كل يوم ولا يومين من سقية كبيرة مرة ف السيمانة. شوف برنامج السقي ديال كل بلاد ف الصفحة ديال السقي."
+  },
+  {
+    "id": "stress",
+    "title": "Reconnaître un stress hydrique",
+    "keywords": ["stress", "secheresse", "sec", "fletri", "enroule", "feuilles", "jaunissement", "atach", "3atch", "ybes", "يابس", "عطش", "جفاف", "الورق", "ذبلان"],
+    "fr": "Signes d'un manque d'eau : feuilles qui s'enroulent ou pâlissent aux heures chaudes, chute de petits fruits, sol sec sous les goutteurs. Sur la carte, une baisse du NDMI (eau dans les feuilles) avant même les signes visibles est le premier signal. Vérifiez d'abord les goutteurs bouchés et la pression du réseau.",
+    "darija": "علامات العطش: الورق كيتلوى ولا كيصفار ف وقت الحرارة، الغلة الصغيرة كطيح، و التراب ناشف تحت القطارات. ف الخريطة، كينقص مؤشر NDMI قبل ما يبان شي حاجة بالعين. شوف أولا واش القطارات مسدودين و الضغط ديال الما مزيان."
+  },
+  {
+    "id": "alternariose",
+    "title": "Alternariose (taches brunes)",
+    "keywords": ["alternaria", "alternariose", "taches", "brunes", "champignon", "maladie", "tbo3", "tbou3", "بقع", "مرض", "فطر", "الطبوع"],
+    "fr": "L'alternariose touche surtout les mandariniers sensibles (Nova, Fortune, Minneola). Elle profite des périodes humides et douces (humidité > 85 %, 20 à 29 °C). Surveillez les jeunes pousses et les jeunes fruits pendant ces périodes et demandez à un conseiller agricole le produit homologué adapté.",
+    "darija": "مرض الألترناريا كيضرب بزاف المندرين بحال نوفا و فورتين. كيكثر ملي كتكون الرطوبة طالعة و الحرارة بين 20 و 29 درجة. راقب الفروع و الغلة الصغيرة ف هاد الوقت و سول المرشد الفلاحي على الدوا المرخص."
+  },
+  {
+    "id": "phytophthora",
+    "title": "Gommose à Phytophthora",
+    "keywords": ["gommose", "phytophthora", "collet", "tronc", "gomme", "pourriture", "racines", "صمغ", "الجذع", "عفن", "الجذور"],
+    "fr": "La gommose apparaît après des pluies ou des irrigations excessives qui gardent le collet humide, entre 15 et 30 °C. Évitez que l'eau stagne au pied de l'arbre, éloignez les goutteurs du tronc et signalez tout écoulement de gomme à un agronome.",
+    "darija": "الصمغ كيبان من بعد الشتا ولا السقي الزايد اللي كيخلي الجذع مبلول، ملي الحرارة بين 15 و 30 درجة. ما تخليش الما يبقى واقف حدا الشجرة، بعد القطارات على الجذع، و إلا شفتي الصمغ كيسيل علم المهندس الفلاحي."
+  },
+  {
+    "id": "tetranyque",
+    "title": "Acarien tétranyque",
+    "keywords": ["acarien", "acariens", "tetranyque", "araignee", "rouge", "chaleur", "hmira", "عنكبوت", "الحميرة", "حشرة"],
+    "fr": "Les acariens se multiplient par temps chaud et sec (plus de 32 °C, air sec). Regardez le dessous des feuilles avec une loupe : petites taches jaunes et fines toiles. Un arbre bien arrosé résiste mieux. Faites confirmer avant tout traitement.",
+    "darija": "العنكبوت الأحمر كيكثر ف الحرارة و الجفاف، فوق 32 درجة. شوف تحت الورق بالمكبرة: نقط صفرا صغار و خيوط رقاق. الشجرة اللي مسقية مزيان كتقاوم كثر. أكد مع المرشد قبل ما تدير شي دوا."
+  },
+  {
+    "id": "ceratite",
+    "title": "Mouche méditerranéenne des fruits (cératite)",
+    "keywords": ["ceratite", "mouche", "fruits", "piqure", "asfour", "dbbana", "debbana", "ذبانة", "الذبابة", "الفاكهة", "الدود"],
+    "fr": "La cératite pique les fruits en cours de maturité, surtout en fin d'été et en automne. Les pièges à phéromones ou alimentaires permettent de suivre les captures chaque semaine. Ramassez et détruisez les fruits tombés, et suivez les programmes de lutte collective de votre coopérative.",
+    "darija": "ذبانة الفاكهة كتضرب الغلة ملي كتبدا تطيب، بزاف ف آخر الصيف و الخريف. الفخاخ كتعاونك تحسب الذبان كل سيمانة. جمع الغلة اللي طاحت و حرقها، و تبع البرنامج ديال التعاونية."
+  },
+  {
+    "id": "fertilisation",
+    "title": "Fertilisation",
+    "keywords": ["engrais", "fertilisation", "azote", "potasse", "npk", "smad", "sbagha", "سماد", "الغبار", "الأزوت", "تسميد"],
+    "fr": "La fertilisation des agrumes se fait de préférence par le goutte-à-goutte (fertigation), en petites doses réparties du printemps à l'été. Une analyse de sol et de feuilles tous les un à deux ans permet d'ajuster les doses ; demandez un plan à votre conseiller agricole.",
+    "darija": "السماد ديال الليمون حسن يتعطى مع الما ف القطرة، شوية شوية من الربيع حتى الصيف. دير تحليل ديال التراب و الورق كل عام ولا عامين باش تعرف شحال تحط، و طلب برنامج من المرشد الفلاحي."
+  },
+  {
+    "id": "salinite",
+    "title": "Eau salée",
+    "keywords": ["sel", "salinite", "salee", "sale", "mlha", "malha", "ملوحة", "مالح", "الملحة"],
+    "fr": "Les agrumes sont sensibles au sel. Avec une eau de puits salée, augmentez un peu la dose pour lessiver les sels hors de la zone des racines, et faites analyser l'eau (conductivité). Des brûlures au bord des feuilles peuvent signaler un excès de sel.",
+    "darija": "الليمون ما كيحملش الملحة. إلا كان الما ديال البير مالح، زيد شوية ف السقي باش تهبط الملحة تحت الجذور، و دير تحليل للما. إلا شفتي طراف الورق محروقين يقدر يكون من الملحة."
+  },
+  {
+    "id": "recolte",
+    "title": "Récolte et estimation de la production",
+    "keywords": ["recolte", "rendement", "production", "tonnes", "jni", "ljni", "غلة", "الجني", "المحصول", "الإنتاج"],
+    "fr": "L'onglet Parcelles donne un indice de vigueur saisonnière tiré du satellite. Il compare les parcelles entre elles, mais il n'est pas encore calibré en tonnes : il faudra les rendements réels de quelques saisons pour le transformer en prévision de récolte.",
+    "darija": "ف صفحة البلادات كاين مؤشر ديال القوة ديال الشجر من الساتليت. كيقارن بين البلادات، و لكن مازال ما كيعطيش الطونات: خاصنا الإنتاج الحقيقي ديال شي مواسم باش نحسبوه."
+  },
+  {
+    "id": "gel",
+    "title": "Gel",
+    "keywords": ["gel", "froid", "gelee", "jlid", "brd", "جليدة", "برد", "الصقيع"],
+    "fr": "Le gel est rare dans le Souss mais possible certaines nuits d'hiver claires. Un sol humide garde mieux la chaleur : une irrigation la veille d'une nuit froide annoncée limite les dégâts sur les jeunes arbres.",
+    "darija": "الجليدة قليلة ف سوس و لكن كتقدر تجي شي ليالي د الشتا صافيين. التراب المبلول كيحفظ السخانة: سقي نهار قبل الليلة الباردة كينقص الضرر على الشجر الصغير."
+  }
+]

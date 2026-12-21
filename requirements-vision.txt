@@ -1,0 +1,2 @@
+# Optionnel : diagnostic par photo (YOLO11 / RT-DETR)
+ultralytics>=8.3

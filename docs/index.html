@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriSense AI - vergers de Taroudant</title>
+<meta name="claude:search" content="Tableau de bord d'agriculture de précision pour des vergers d'agrumes : carte satellite Sentinel-2 de vigueur et de stress hydrique, plan d'irrigation de la semaine par parcelle, risque de maladies à 7 jours, modèle de prévision et assistant agronomique en français et en darija. Ressemble à un outil de suivi de coopérative agricole.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1612);--panel:light-dark(#f3f6f2,#13221c);--ink:light-dark(#14211b,#e7efe9);
+  --muted:light-dark(#55665d,#9db1a6);--line:light-dark(#dbe3dc,#24382f);
+  --band:#0f3b2c;--band-ink:#f2f7f3;--accent:#f2891c;--hi:#d6402b;--mid:#e9a23b;--lo:#3f9d5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin-bottom:6px}
+h3{font-size:17px;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:var(--band-ink);padding:26px 0 22px}
+header p{margin:8px 0 0;max-width:70ch;color:#cfe0d5}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.kpi{border-top:2px solid rgba(255,255,255,.25);padding-top:8px}
+.kpi b{display:block;font:800 28px/1.1 Manrope,sans-serif;color:#fff}
+.kpi span{font-size:13px;color:#bcd3c4}
+.kpi.warn b{color:var(--accent)}
+.main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--line)}
+#map{height:min(72vh,680px);min-height:420px;background:#2b2a25}
+.side{padding:18px 20px;max-height:min(72vh,680px);overflow:auto}
+.layers{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.layers button,.tabs button,.ask button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+.layers button[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-left:auto}
+.ramp{width:120px;height:10px;border-radius:5px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.élevé{background:var(--hi)}.moyen{background:var(--mid);color:#1d1406}.faible{background:var(--lo)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:12px 0}
+.facts div{border-bottom:1px solid var(--line);padding-bottom:6px}
+.facts b{display:block;font:700 20px Manrope,sans-serif}
+.facts span{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted);font-size:14px}
+.chartbox{position:relative;height:210px;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel)}
+.scroll{overflow-x:auto}
+.bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line)}
+.bar i s{display:block;height:100%;border-radius:6px;background:var(--accent)}
+.ask{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ask input{flex:1 1 260px;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.answer{margin-top:14px;padding:14px 16px;background:var(--panel);border-radius:12px;white-space:pre-line}
+.answer[dir=rtl]{font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font-size:13px;min-height:36px;padding:6px 12px}
+.truth td:first-child{font-weight:600}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}
+.real{background:#d7efdd;color:#14532d}.sim{background:#fde5c8;color:#7a3e00}
+footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
+.leaflet-container{font:14px Inter,sans-serif}
+@media(max-width:900px){.main{grid-template-columns:1fr}.side{max-height:none}#map{height:58vh}}
+@media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 id="headline">AgriSense AI : vergers d'agrumes de Taroudant</h1>
+    <p id="sub">Suivi par satellite de la vigueur et du stress hydrique des vergers, plan d'irrigation de la semaine et alertes, pour une coopérative du Souss-Massa.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+
+<div class="layers" role="toolbar" aria-label="Couches de la carte">
+  <button data-layer="stress" aria-pressed="true">Parcelles : stress hydrique</button>
+  <button data-layer="ndvi" aria-pressed="false">Vigueur (NDVI)</button>
+  <button data-layer="change" aria-pressed="false">Évolution de l'eau des feuilles (NDMI)</button>
+  <button data-layer="orchards" aria-pressed="false">Vergers détectés</button>
+  <span class="legend" id="legend"></span>
+</div>
+<div class="main">
+  <div id="map" aria-label="Carte satellite de la zone pilote"></div>
+  <aside class="side" id="side"><p class="muted">Chargement des données…</p></aside>
+</div>
+
+<div class="wrap">
+  <section id="irrigation">
+    <h2>Irrigation : le plan de la semaine</h2>
+    <p class="muted" id="irr-sub"></p>
+    <div class="scroll"><table id="irr-table">
+      <thead><tr><th>Parcelle</th><th class="n">Surface (ha)</th><th>Stress</th><th class="n">Kc</th><th class="n">Dose (mm)</th><th class="n">Volume (m³)</th><th>Tours d'eau</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section id="risques">
+    <div class="grid2">
+      <div>
+        <h2>Maladies et ravageurs : risque à 7 jours</h2>
+        <p class="muted">Règles de favorabilité climatique tirées de la littérature, appliquées à la prévision météo. Indicatif, non validé sur le terrain.</p>
+        <div id="disease"></div>
+      </div>
+      <div>
+        <h2>Sécheresse et météo</h2>
+        <p class="muted" id="drought"></p>
+        <div class="chartbox"><canvas id="wx"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modele">
+    <div class="grid2">
+      <div>
+        <h2>Le modèle d'alerte précoce</h2>
+        <p id="model-text"></p>
+        <div class="facts" id="model-facts"></div>
+      </div>
+      <div>
+        <h3>Ce qui pèse le plus dans la prévision</h3>
+        <p class="muted">Importance par permutation sur la période de test (perte d'AUC quand la variable est mélangée).</p>
+        <div id="imp"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="assistant">
+    <h2>Assistant agronomique</h2>
+    <p class="muted">Posez une question en français ou en darija. Démonstration sans modèle de langage : l'assistant choisit la fiche la plus proche dans une petite base, et ajoute l'état de la parcelle si vous la citez (ex. « P12 »).</p>
+    <form class="ask" id="ask-form">
+      <label for="q" class="muted" style="flex-basis:100%">Votre question</label>
+      <input id="q" type="text" autocomplete="off" placeholder="Combien dois-je arroser la parcelle P01 cette semaine ?">
+      <button type="submit">Demander</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div class="answer" id="answer" hidden></div>
+  </section>
+
+  <section id="photo">
+    <h2>Diagnostic par photo de feuille</h2>
+    <div id="vision"></div>
+  </section>
+
+  <section id="donnees">
+    <h2>Ce qui est réel, ce qui est simulé</h2>
+    <div class="scroll"><table class="truth"><tbody id="truth"></tbody></table></div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+
+<script src="data/bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+const D = window.AGRI;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (x, d = 0) => x == null ? '–' : Number(x).toLocaleString('fr-FR', {maximumFractionDigits: d, minimumFractionDigits: d});
+const S = D.summary, P = D.parcels, TS = D.timeseries, W = D.weather;
+const levelColor = {'élevé': '#d6402b', 'moyen': '#e9a23b', 'faible': '#3f9d5a'};
+const pills = l => `<span class="pill ${esc(l)}">${esc(l)}</span>`;
+const date = s => new Date(s + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
+
+// En-tête
+const c = S.coop;
+$('headline').textContent = `${c.stress_high} parcelles d'agrumes sur ${c.parcels} manquent d'eau à Taroudant`;
+$('sub').textContent = `Image Sentinel-2 du ${date(S.satellite.last)}. Les vergers sont détectés automatiquement dans la série satellite (${fmt(c.orchard_area_ha)} ha dans la zone) ; ${c.parcels} parcelles d'exemple sont suivies.`;
+const kpis = [
+  [fmt(c.parcels), 'parcelles suivies'], [fmt(c.area_ha, 0) + ' ha', 'surface suivie'],
+  [fmt(c.stress_high), `en stress élevé (${fmt(c.stress_high_area, 0)} ha)`, c.stress_high > 0],
+  [fmt(c.water_m3_week) + ' m³', 'eau à apporter cette semaine'],
+  [(S.drought.anomaly_pct > 0 ? '+' : '') + fmt(S.drought.anomaly_pct) + ' %', `pluie sur 90 jours vs ${S.drought.years} années`, S.drought.anomaly_pct < -25],
+  [fmt(S.satellite.scenes), 'images satellite analysées'],
+];
+$('kpis').innerHTML = kpis.map(([b, s, w]) => `<div class="kpi${w ? ' warn' : ''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+// Carte
+const map = L.map('map', {zoomSnap: 0.25, attributionControl: true, minZoom: 11});
+const bb = S.basemap_bounds, ob = S.bounds;
+const B = b => [[b[0], b[1]], [b[2], b[3]]];
+L.imageOverlay('img/basemap.jpg', B(bb), {attribution: `Sentinel-2 L2A, ${esc(S.satellite.basemap_date)} (Copernicus / AWS Open Data)`}).addTo(map);
+map.fitBounds(B(ob));
+map.setMaxBounds(L.latLngBounds(B(ob)).pad(0.15));
+const rasters = {
+  ndvi: L.imageOverlay('img/ndvi.webp', B(ob), {opacity: 0.9}),
+  change: L.imageOverlay('img/ndmi_change.webp', B(ob), {opacity: 0.95}),
+  orchards: L.imageOverlay('img/orchards.webp', B(ob), {opacity: 1}),
+};
+const legends = {
+  stress: `${pills('faible')} ${pills('moyen')} ${pills('élevé')}`,
+  ndvi: `sol nu <i class="ramp" style="background:linear-gradient(90deg,#a50026,#f46d43,#fee08b,#66bd63,#006837)"></i> couvert dense`,
+  change: `assèchement <i class="ramp" style="background:linear-gradient(90deg,#b2182b,#f4a582,#f7f7f7,#92c5de,#2166ac)"></i> humidification`,
+  orchards: 'vergers détectés en blanc',
+};
+let selected = null;
+const parcelLayer = L.geoJSON(D.geo, {
+  style: f => ({color: '#fff', weight: 1.2, fillColor: levelColor[P[f.properties.id]?.stress_level] || '#888', fillOpacity: 0.75}),
+  onEachFeature: (f, layer) => {
+    const p = P[f.properties.id];
+    layer.bindTooltip(`${esc(p.name)} · stress ${esc(p.stress_level)} · ${fmt(p.irrigation.gross_mm, 1)} mm`, {sticky: true});
+    layer.on('click', () => select(f.properties.id, false));
+  },
+}).addTo(map);
+const layerById = {};
+parcelLayer.eachLayer(l => layerById[l.feature.properties.id] = l);
+$('legend').innerHTML = legends.stress;
+document.querySelectorAll('.layers button').forEach(btn => btn.addEventListener('click', () => {
+  const k = btn.dataset.layer;
+  document.querySelectorAll('.layers button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  Object.values(rasters).forEach(r => map.removeLayer(r));
+  if (k !== 'stress') rasters[k].addTo(map);
+  parcelLayer.setStyle(f => ({fillOpacity: k === 'stress' ? 0.75 : 0, weight: k === 'stress' ? 1.2 : 1.5}));
+  parcelLayer.bringToFront();
+  $('legend').innerHTML = legends[k];
+}));
+
+// Panneau parcelle
+let chart;
+function select(id, pan = true) {
+  const p = P[id]; if (!p) return;
+  if (selected && layerById[selected]) layerById[selected].setStyle({color: '#fff', weight: 1.2});
+  selected = id;
+  const lyr = layerById[id];
+  if (lyr) { lyr.setStyle({color: '#f2891c', weight: 3}); lyr.bringToFront(); if (pan) map.flyToBounds(lyr.getBounds(), {maxZoom: 15, duration: 0.6}); }
+  const ir = p.irrigation;
+  const turns = ir.schedule.length ? ir.schedule.map(t => `${new Date(t.date + 'T12:00').toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric'})} : ${fmt(t.mm, 1)} mm`).join(' · ') : 'aucun apport nécessaire';
+  $('side').innerHTML = `
+    <h3>Parcelle ${esc(p.name)} · ${fmt(p.area_ha, 1)} ha</h3>
+    <p class="muted">Image du ${esc(date(p.date))}. Stress hydrique ${pills(p.stress_level)} (${fmt(p.stress)}/100)</p>
+    <div class="facts">
+      <div><b>${fmt(p.ndvi, 2)}</b><span>vigueur NDVI</span></div>
+      <div><b>${fmt(p.ndmi, 2)}</b><span>eau des feuilles NDMI (${p.ndmi_rel >= 0 ? '+' : ''}${fmt(p.ndmi_rel, 2)} vs voisins)</span></div>
+      <div><b>${fmt(100 * p.p_drop_7d, 1)} %</b><span>risque de décrocher d'ici 7 jours (${esc(p.risk_7d)}, moyenne ${fmt(100 * S.model.base_rate, 1)} %)</span></div>
+      <div><b>${fmt(p.vigour_rank)}<small>/100</small></b><span>rang de vigueur sur 12 mois (proxy de rendement non calibré)</span></div>
+      <div><b>${fmt(ir.gross_mm, 1)} mm</b><span>à apporter cette semaine (Kc ${fmt(ir.kc, 2)})</span></div>
+      <div><b>${fmt(ir.m3_total)} m³</b><span>soit ${fmt(ir.m3_per_ha)} m³/ha</span></div>
+    </div>
+    <p class="muted"><b>Tours d'eau :</b> ${esc(turns)}</p>
+    <div class="chartbox"><canvas id="ts"></canvas></div>`;
+  const t = TS.p[id];
+  if (chart) chart.destroy();
+  if (window.Chart && t) {
+    chart = new Chart($('ts'), {type: 'line', data: {labels: TS.d, datasets: [
+      {label: 'NDVI', data: t[0], borderColor: '#3f9d5a', pointRadius: 0, borderWidth: 2, tension: 0.3, spanGaps: true},
+      {label: 'NDMI parcelle', data: t[1], borderColor: '#2166ac', pointRadius: 0, borderWidth: 2, tension: 0.3, spanGaps: true},
+      {label: 'NDMI médian des vergers', data: TS.peer, borderColor: '#9aa8a0', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5, tension: 0.3, spanGaps: true},
+    ]}, options: {maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {labels: {boxWidth: 12, color: getComputedStyle(document.body).color}}},
+      scales: {x: {ticks: {maxTicksLimit: 6, color: '#7d8f85'}, grid: {display: false}}, y: {ticks: {color: '#7d8f85'}, grid: {color: 'rgba(128,128,128,.15)'}}}}});
+  }
+}
+
+// Tableau d'irrigation
+const list = Object.values(P).sort((a, b) => (b.stress - a.stress));
+$('irr-sub').textContent = `Bilan FAO-56 : ETc = Kc × ET0, avec un Kc déduit du NDVI de chaque parcelle, moins la pluie efficace prévue, divisé par l'efficience du goutte-à-goutte (90 %). Météo : ${S.weather_source.forecast}. Total de la semaine : ${fmt(c.water_m3_week)} m³, soit ${fmt(c.water_mm_mean, 1)} mm en moyenne. Cliquez sur une ligne pour voir la parcelle.`;
+$('irr-table').querySelector('tbody').innerHTML = list.map(p => `<tr data-id="${p.id}"><td>${esc(p.name)}</td><td class="n">${fmt(p.area_ha, 1)}</td><td>${pills(p.stress_level)}</td><td class="n">${fmt(p.irrigation.kc, 2)}</td><td class="n">${fmt(p.irrigation.gross_mm, 1)}</td><td class="n">${fmt(p.irrigation.m3_total)}</td><td>${p.irrigation.schedule.length}</td></tr>`).join('');
+$('irr-table').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) { select(+tr.dataset.id); $('map').scrollIntoView({behavior: 'smooth', block: 'center'}); } });
+
+// Maladies
+$('disease').innerHTML = Object.values(S.disease).map(d => `<div class="bar"><span>${esc(d.label)}<br><span class="muted">${d.peak_day ? 'pic le ' + esc(d.peak_day) : 'pas de jour favorable'}</span></span><i><s style="width:${d.score}%;background:${levelColor[d.level]}"></s></i><b>${d.score}</b></div>`).join('');
+
+// Météo
+const dr = S.drought;
+$('drought').textContent = `Pluie des ${dr.window_days} derniers jours : ${fmt(dr.rain_mm, 0)} mm, contre ${fmt(dr.reference_mm, 0)} mm en moyenne sur la même période des ${dr.years} années précédentes (${dr.anomaly_pct > 0 ? '+' : ''}${fmt(dr.anomaly_pct)} %, ${dr.level}). Point de grille NASA POWER ${W.grid_point ? W.grid_point.join(', ') : ''} (environ 55 km).`;
+if (window.Chart) {
+  const labels = W.history.d.concat(W.forecast.d);
+  const pad = (a, n, front) => front ? Array(n).fill(null).concat(a) : a.concat(Array(n).fill(null));
+  new Chart($('wx'), {data: {labels, datasets: [
+    {type: 'bar', label: 'pluie (mm)', data: pad(W.history.rain, W.forecast.d.length), backgroundColor: '#2166ac', yAxisID: 'y1'},
+    {type: 'line', label: 'ET0 (mm/j)', data: pad(W.history.et0, W.forecast.d.length), borderColor: '#f2891c', pointRadius: 0, borderWidth: 2},
+    {type: 'line', label: 'ET0 prévue', data: pad(W.forecast.et0, W.history.d.length, true), borderColor: '#f2891c', borderDash: [5, 4], pointRadius: 0, borderWidth: 2},
+  ]}, options: {maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
+    plugins: {legend: {labels: {boxWidth: 12, color: getComputedStyle(document.body).color}}},
+    scales: {x: {ticks: {maxTicksLimit: 6, color: '#7d8f85'}, grid: {display: false}}, y: {position: 'left', ticks: {color: '#7d8f85'}, title: {display: true, text: 'ET0 mm/j'}}, y1: {position: 'right', grid: {display: false}, ticks: {color: '#7d8f85'}, title: {display: true, text: 'pluie mm'}}}}});
+}
+
+// Modèle
+const M = S.model;
+$('model-text').textContent = `Alerte précoce : un gradient boosting (scikit-learn) estime la probabilité que le NDMI d'une parcelle baisse d'au moins ${Math.abs(M.drop_threshold)} par rapport aux vergers voisins d'ici l'image suivante, à partir de son historique et de la météo. Entraîné sur ${fmt(M.n_train)} paires d'images réelles (${esc(M.train_period[0])} au ${esc(M.train_period[1])}), testé sur ${fmt(M.n_test)} paires postérieures (${esc(M.test_period[0])} au ${esc(M.test_period[1])}) pour ne pas tricher avec le temps. Le signal est faible, car ces vergers sont irrigués et la plupart restent stables : ${fmt(100 * M.drop_rate_test, 1)} % des cas décrochent.`;
+$('model-facts').innerHTML = [
+  [fmt(M.auc_model, 2), 'AUC du modèle sur la période de test'],
+  [fmt(M.auc_baseline, 2), 'AUC d\'une règle simple (retour à la moyenne récente)'],
+  ['× ' + fmt(M.lift_top10, 1), `décrochages parmi les 10 % de parcelles jugées les plus à risque, par rapport à la moyenne`],
+  [fmt(100 * M.precision_top10, 1) + ' %', 'de ces parcelles signalées ont réellement décroché'],
+].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+const imps = M.importances.slice(0, 8), maxI = Math.max(...imps.map(i => i.importance), 1e-6);
+$('imp').innerHTML = imps.map(i => `<div class="bar"><span>${esc(i.label)}</span><i><s style="width:${Math.max(0, 100 * i.importance / maxI)}%"></s></i><b>${fmt(i.importance, 3)}</b></div>`).join('');
+
+// Assistant
+const norm = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]+|[\u0600-\u06ff]+/g) || [];
+const KB = D.kb.map(f => ({...f, kw: new Set(f.keywords.flatMap(norm))}));
+function answer(q) {
+  const toks = new Set(norm(q));
+  let best = null, score = 0;
+  for (const f of KB) { const s = [...toks].filter(t => f.kw.has(t)).length; if (s > score) { best = f; score = s; } }
+  const ar = /[\u0600-\u06ff]/.test(q);
+  const out = $('answer'); out.hidden = false;
+  if (!best) { out.dir = 'ltr'; out.textContent = "Je n'ai pas de fiche sur ce sujet. Essayez : arrosage, stress, alternariose, gommose, acariens, cératite, engrais, sel, récolte, gel."; return; }
+  let text = best[ar ? 'darija' : 'fr'];
+  const m = q.toLowerCase().match(/\bp\s?(\d{1,3})\b/);
+  if (m && P[+m[1]]) { const p = P[+m[1]]; text += `\n\nParcelle ${p.name} : stress hydrique ${p.stress_level} (${fmt(p.stress)}/100), ${fmt(p.irrigation.gross_mm, 1)} mm à apporter cette semaine (${fmt(p.irrigation.m3_total)} m³).`; select(p.id); }
+  out.dir = ar ? 'rtl' : 'ltr';
+  out.textContent = `${best.title}\n\n${text}`;
+}
+$('ask-form').addEventListener('submit', e => { e.preventDefault(); const q = $('q').value.trim(); if (q) answer(q); });
+const first = list[0];
+const examples = [`Combien arroser la parcelle ${first.name} ?`, 'Les feuilles s\'enroulent, que faire ?', 'شحال خاصني نسقي الليمون ف الصيف؟', 'Comment reconnaître la cératite ?', 'الما ديال البير مالح'];
+$('chips').innerHTML = examples.map(e => `<button type="button">${esc(e)}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('q').value = b.textContent; answer(b.textContent); } });
+
+// Diagnostic photo
+const V = S.vision || {installed: false};
+$('vision').innerHTML = V.installed
+  ? `<p>Modèle ${esc(V.base_model || '')} installé (${esc(V.task || '')}). ${V.top1_test != null ? `Exactitude sur les photos de test : <b>${fmt(100 * V.top1_test, 1)} %</b>.` : ''} ${V.map50 != null ? `mAP50 : <b>${fmt(V.map50, 3)}</b>.` : ''}</p><p class="muted">Classes : ${esc(Object.values(V.classes || {}).join(', '))}. Diagnostic en ligne de commande : <code>python -m agrisense diagnose photo.jpg</code>.</p>`
+  : `<p>Le module accepte un modèle YOLO11 (classification ou détection) ou RT-DETR entraîné avec Ultralytics. <b>Il est en attente des poids</b> : l'entraînement se fait sur Kaggle avec le notebook <code>kaggle/agrisense_leaf_disease.ipynb</code>, sur le jeu public « Citrus Fruits and Leaves » (Rauf et al., 2019, CC BY 4.0 ; classes tache noire, chancre, greening, sain).</p><p class="muted">Aucun résultat n'est affiché tant que le modèle n'est pas installé.</p>`;
+
+// Réel / simulé
+const truth = [
+  ['Images Sentinel-2 (NDVI, NDMI)', 'real', `${S.satellite.scenes} images L2A du ${date(S.satellite.first)} au ${date(S.satellite.last)}, lues dans le jeu public AWS Open Data.`],
+  ['Météo passée et humidité du sol', 'real', 'NASA POWER GEOS-IT, journalier depuis 2020 (maille d\'environ 55 km).'],
+  ['Prévision météo à 7 jours', W.forecast.source.startsWith('Open-Meteo') ? 'real' : 'sim', W.forecast.source + '.'],
+  ['Vergers et parcelles', 'sim', 'Vergers détectés automatiquement (vert toute l\'année) ; les parcelles sont des blocs d\'exemple, pas des exploitations réelles.'],
+  ['Modèle de stress à 7 jours', 'real', 'Entraîné et évalué sur l\'historique réel ; ne connaît pas les arrosages réels des agriculteurs.'],
+  ['Plan d\'irrigation', 'sim', 'Calcul FAO-56 sur données réelles, avec des paramètres de sol et de culture supposés (à recaler avec un agronome).'],
+  ['Risque de maladies', 'sim', 'Règles climatiques de démonstration, sans alertes de terrain pour les valider.'],
+  ['Rendement', 'sim', 'Rang de vigueur relatif seulement, pas de tonnes : aucune donnée de récolte.'],
+  ['Assistant agronomique', 'sim', 'Recherche dans 10 fiches rédigées pour la démo, sans modèle de langage.'],
+  ['Diagnostic par photo', V.installed ? 'real' : 'sim', V.installed ? 'Modèle entraîné sur un jeu public de photos d\'agrumes (Pakistan), pas encore sur des photos marocaines.' : 'En attente du modèle YOLO / RT-DETR entraîné sur Kaggle.'],
+];
+$('truth').innerHTML = truth.map(([a, k, t]) => `<tr><td>${esc(a)}</td><td><span class="tag ${k}">${k === 'real' ? 'réel' : 'simulé / démo'}</span></td><td>${esc(t)}</td></tr>`).join('');
+$('foot').innerHTML = `Prototype AgriSense AI · généré le ${esc(S.generated_at)} · Sentinel-2 : Copernicus (ESA), via AWS Open Data · Météo : NASA POWER. Les recommandations sont des aides à la décision à valider par un agronome.`;
+
+select(first.id, false);
+}
+</script>
+</body>
+</html>

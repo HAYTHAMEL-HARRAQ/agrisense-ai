@@ -1,0 +1,130 @@
+{
+  "split_date": "2026-06-01",
+  "n_train": 29292,
+  "n_test": 10600,
+  "train_period": [
+    "2025-01-05",
+    "2026-05-30"
+  ],
+  "test_period": [
+    "2026-06-06",
+    "2026-12-16"
+  ],
+  "drop_threshold": -0.03,
+  "drop_rate_test": 0.035,
+  "auc_model": 0.684,
+  "auc_baseline": 0.626,
+  "precision_top10": 0.105,
+  "lift_top10": 3.0,
+  "mae_model": 0.0108,
+  "mae_persistence": 0.011,
+  "r2_model": 0.086,
+  "importances": [
+    {
+      "feature": "h_rain",
+      "label": "pluie sur l'horizon",
+      "importance": 0.0538
+    },
+    {
+      "feature": "tmax_7",
+      "label": "Tmax 7 j passés",
+      "importance": 0.0343
+    },
+    {
+      "feature": "h_et0",
+      "label": "ET0 sur l'horizon",
+      "importance": 0.0174
+    },
+    {
+      "feature": "dev60",
+      "label": "écart du jour vs sa moyenne 60 j",
+      "importance": 0.0172
+    },
+    {
+      "feature": "rel_std60",
+      "label": "instabilité de l'écart (60 j)",
+      "importance": 0.016
+    },
+    {
+      "feature": "ndmi",
+      "label": "NDMI actuel",
+      "importance": 0.0103
+    },
+    {
+      "feature": "h_tmax",
+      "label": "Tmax sur l'horizon",
+      "importance": 0.0097
+    },
+    {
+      "feature": "trend",
+      "label": "tendance NDMI 15 j",
+      "importance": 0.0092
+    },
+    {
+      "feature": "gap_days",
+      "label": "horizon (jours)",
+      "importance": 0.0074
+    },
+    {
+      "feature": "ndvi_rel",
+      "label": "NDVI vs voisins",
+      "importance": 0.0067
+    },
+    {
+      "feature": "ndvi_rel_mean60",
+      "label": "vigueur moyenne vs voisins (60 j)",
+      "importance": 0.0044
+    },
+    {
+      "feature": "doy_sin",
+      "label": "saison (sin)",
+      "importance": 0.0039
+    },
+    {
+      "feature": "et0_15",
+      "label": "ET0 15 j passés",
+      "importance": 0.0031
+    },
+    {
+      "feature": "rel_mean60",
+      "label": "écart moyen aux voisins (60 j)",
+      "importance": 0.0023
+    },
+    {
+      "feature": "rain_30",
+      "label": "pluie 30 j passés",
+      "importance": 0.0014
+    },
+    {
+      "feature": "soil_root",
+      "label": "humidité sol (NASA)",
+      "importance": 0.0004
+    },
+    {
+      "feature": "rh_7",
+      "label": "humidité 7 j passés",
+      "importance": -0.0002
+    },
+    {
+      "feature": "rain_15",
+      "label": "pluie 15 j passés",
+      "importance": -0.0006
+    },
+    {
+      "feature": "ndmi_rel",
+      "label": "NDMI vs voisins",
+      "importance": -0.0043
+    },
+    {
+      "feature": "doy_cos",
+      "label": "saison (cos)",
+      "importance": -0.007
+    },
+    {
+      "feature": "ndvi",
+      "label": "NDVI actuel",
+      "importance": -0.0084
+    }
+  ],
+  "base_rate": 0.042
+}
