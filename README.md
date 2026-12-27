@@ -107,7 +107,7 @@ Le signal est modeste, et c'est attendu : ces vergers sont irrigués et la plupa
 
 Un détecteur **YOLO11m** (Ultralytics, 20 millions de paramètres) a été entraîné sur Kaggle pendant 100 époques (1,47 h sur un GPU T4). Il entoure les zones malades sur une photo et nomme la maladie parmi 12 classes du fraisier, de la tomate et du haricot, des cultures maraîchères très présentes dans les serres du Souss. Il ne couvre pas encore les agrumes.
 
-**Les poids ne sont pas dans git.** `best.pt` (40,5 Mo) est hébergé sur Hugging Face, dans le dépôt de modèle [HTMHRQ/agrisense-yolo11m](https://huggingface.co/HTMHRQ/agrisense-yolo11m). Au premier lancement, `agrisense/vision.py` le télécharge avec `hf_hub_download` puis le garde dans le cache local de Hugging Face. Si le dépôt est privé, définissez `HF_TOKEN` avec un jeton en lecture. Pour utiliser un autre fichier, définissez `AGRISENSE_MODEL=/chemin/vers/best.pt` ou déposez-le dans `models/leaf_disease.pt`.
+**Où sont les poids.** `best.pt` (40,5 Mo) est dans le dépôt, sous `models/best.pt`, et aussi sur Hugging Face, dans le dépôt de modèle [HTMHRQ/agrisense-yolo11m](https://huggingface.co/HTMHRQ/agrisense-yolo11m). L'application charge d'abord la copie du dépôt ; si elle manque, elle télécharge le fichier depuis Hugging Face avec `hf_hub_download` et le garde en cache. Le workflow GitHub `fetch-model` recopie le fichier depuis Hugging Face après un réentraînement (onglet Actions, *Run workflow*). Pour utiliser un autre fichier, définissez `AGRISENSE_MODEL=/chemin/vers/best.pt`.
 
 Résultats sur le jeu de validation (1 416 images, 3 193 objets) : **précision 0,917, rappel 0,886, mAP50 0,917, mAP50-95 0,753**, 4,6 ms par image sur T4.
 

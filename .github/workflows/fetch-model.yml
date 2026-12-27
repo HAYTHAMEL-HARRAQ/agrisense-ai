@@ -1,0 +1,38 @@
+name: fetch-model
+# Copie les poids YOLO11m (best.pt) de Hugging Face dans le dépôt (models/best.pt).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/fetch-model.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "huggingface_hub>=0.24"
+      - name: Télécharger best.pt
+        run: |
+          python - <<'PY'
+          import os, shutil
+          from huggingface_hub import hf_hub_download
+          p = hf_hub_download("HTMHRQ/agrisense-yolo11m", "best.pt")
+          size = os.path.getsize(p)
+          print("taille", size)
+          assert size == 40539308, f"taille inattendue : {size}"
+          os.makedirs("models", exist_ok=True)
+          shutil.copy(p, "models/best.pt")
+          PY
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "Haitam El-Harraq"
+          git config user.email "183616123+HAYTHAMEL-HARRAQ@users.noreply.github.com"
+          git add -f models/best.pt
+          if git diff --cached --quiet; then echo "best.pt déjà à jour"; exit 0; fi
+          git commit -m "Ajout des poids YOLO11m (models/best.pt, copie du dépôt Hugging Face HTMHRQ/agrisense-yolo11m)"
+          git push

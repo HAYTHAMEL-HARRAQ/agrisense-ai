@@ -1,13 +1,12 @@
 """Diagnostic des maladies sur photo : détecteur YOLO11m entraîné sur Kaggle.
 
-Les poids (``best.pt``, 40,5 Mo) sont trop lourds pour le dépôt git : ils sont hébergés
-sur le Hub Hugging Face (``HTMHRQ/agrisense-yolo11m``) et téléchargés au premier
-lancement avec ``hf_hub_download``, puis gardés dans le cache local de Hugging Face.
+Les poids (``best.pt``, 40,5 Mo) sont versionnés dans le dépôt (``models/best.pt``)
+et publiés aussi sur le Hub Hugging Face (``HTMHRQ/agrisense-yolo11m``).
 
 Ordre de recherche des poids :
 1. la variable d'environnement ``AGRISENSE_MODEL`` (chemin d'un fichier .pt) ;
-2. un fichier local ``models/leaf_disease.pt`` (par exemple un modèle réentraîné) ;
-3. le dépôt Hugging Face (``AGRISENSE_HF_REPO``, par défaut ``HTMHRQ/agrisense-yolo11m``).
+2. ``models/best.pt`` (copie dans le dépôt), puis ``models/leaf_disease.pt`` (modèle réentraîné) ;
+3. le dépôt Hugging Face, téléchargé avec ``hf_hub_download`` et mis en cache (``AGRISENSE_HF_REPO``, par défaut ``HTMHRQ/agrisense-yolo11m``).
    Si le dépôt est privé, définissez ``HF_TOKEN`` avec un jeton en lecture.
 
 Le module accepte aussi un modèle de classification (``yolo11*-cls``) ou un RT-DETR.
@@ -21,7 +20,8 @@ from pathlib import Path
 
 from .config import ROOT
 
-LOCAL_MODEL = ROOT / "models" / "leaf_disease.pt"
+# Poids versionnés dans le dépôt (models/best.pt), ou modèle réentraîné (models/leaf_disease.pt).
+LOCAL_MODELS = (ROOT / "models" / "best.pt", ROOT / "models" / "leaf_disease.pt")
 HF_REPO = os.environ.get("AGRISENSE_HF_REPO", "HTMHRQ/agrisense-yolo11m")
 HF_FILE = os.environ.get("AGRISENSE_HF_FILE", "best.pt")
 METRICS_PATH = Path(__file__).with_name("vision_metrics.json")
@@ -65,8 +65,9 @@ def resolve_weights() -> Path:
     env = os.environ.get("AGRISENSE_MODEL")
     if env:
         return Path(env)
-    if LOCAL_MODEL.exists():
-        return LOCAL_MODEL
+    for local in LOCAL_MODELS:
+        if local.exists() and local.stat().st_size > 1_000_000:  # pas un pointeur Git LFS
+            return local
     try:
         from huggingface_hub import hf_hub_download
     except ImportError as exc:
@@ -77,7 +78,8 @@ def resolve_weights() -> Path:
 def model_status() -> dict:
     """Résumé affiché par le tableau de bord (sans rien télécharger)."""
     m = load_metrics()
-    source = "local" if os.environ.get("AGRISENSE_MODEL") or LOCAL_MODEL.exists() else f"huggingface:{HF_REPO}"
+    local = os.environ.get("AGRISENSE_MODEL") or any(p.exists() for p in LOCAL_MODELS)
+    source = "dépôt (models/best.pt)" if local else f"huggingface:{HF_REPO}"
     return {"installed": True, "source": source, "task": "detect", "base_model": m["model"],
             "map50": m["validation"]["map50"], "map50_95": m["validation"]["map50_95"],
             "classes": {str(i): c["name"] for i, c in enumerate(m["classes"])},
