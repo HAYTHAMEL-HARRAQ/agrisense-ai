@@ -17,6 +17,8 @@ def main() -> None:
     ask.add_argument("question", nargs="+")
     diag = sub.add_parser("diagnose", help="diagnostic d'une photo de feuille ou de fruit (YOLO / RT-DETR)")
     diag.add_argument("image")
+    diag.add_argument("--conf", type=float, default=0.25, help="seuil de confiance (défaut 0,25)")
+    diag.add_argument("--save", help="enregistre l'image annotée (boîtes, maladie, confiance)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.cmd == "run":
@@ -33,9 +35,13 @@ def main() -> None:
             parcels = {int(k): v for k, v in json.loads(state_file.read_text(encoding="utf-8")).items()}
         print(answer(" ".join(args.question), parcels)["text"])
     elif args.cmd == "diagnose":
-        from .vision import diagnose
+        from .vision import annotate, diagnose
 
-        print(json.dumps(diagnose(args.image), ensure_ascii=False, indent=2))
+        result = diagnose(args.image, conf=args.conf)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if args.save:
+            annotate(args.image, result).save(args.save)
+            print(f"Image annotée : {args.save}")
 
 
 if __name__ == "__main__":

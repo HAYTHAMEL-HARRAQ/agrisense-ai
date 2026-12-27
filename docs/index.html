@@ -147,7 +147,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--muted)}
   </section>
 
   <section id="photo">
-    <h2>Diagnostic par photo de feuille</h2>
+    <h2>Diagnostic des maladies sur photo</h2>
     <div id="vision"></div>
   </section>
 
@@ -321,9 +321,17 @@ $('chips').addEventListener('click', e => { const b = e.target.closest('button')
 
 // Diagnostic photo
 const V = S.vision || {installed: false};
-$('vision').innerHTML = V.installed
-  ? `<p>Modèle ${esc(V.base_model || '')} installé (${esc(V.task || '')}). ${V.top1_test != null ? `Exactitude sur les photos de test : <b>${fmt(100 * V.top1_test, 1)} %</b>.` : ''} ${V.map50 != null ? `mAP50 : <b>${fmt(V.map50, 3)}</b>.` : ''}</p><p class="muted">Classes : ${esc(Object.values(V.classes || {}).join(', '))}. Diagnostic en ligne de commande : <code>python -m agrisense diagnose photo.jpg</code>.</p>`
-  : `<p>Le module accepte un modèle YOLO11 (classification ou détection) ou RT-DETR entraîné avec Ultralytics. <b>Il est en attente des poids</b> : l'entraînement se fait sur Kaggle avec le notebook <code>kaggle/agrisense_leaf_disease.ipynb</code>, sur le jeu public « Citrus Fruits and Leaves » (Rauf et al., 2019, CC BY 4.0 ; classes tache noire, chancre, greening, sain).</p><p class="muted">Aucun résultat n'est affiché tant que le modèle n'est pas installé.</p>`;
+const cropFr = {Beans: 'Haricot', Strawberry: 'Fraisier', Tomato: 'Tomate'};
+const visionRows = (V.per_class || []).slice().sort((a, b) => a.map50 - b.map50).map(c => {
+  const [crop, ...rest] = c.name.split('_');
+  return `<div class="bar"><span>${esc(cropFr[crop] || crop)} : ${esc(rest.join(' '))}</span><i><s style="width:${100 * c.map50}%;background:${c.map50 < 0.8 ? '#e9a23b' : '#3f9d5a'}"></s></i><b>${fmt(c.map50, 2)}</b></div>`;
+}).join('');
+$('vision').innerHTML = V.per_class
+  ? `<div class="grid2"><div><p>Un détecteur <b>YOLO11m</b> entraîné sur Kaggle (100 époques) repère 12 maladies du fraisier, de la tomate et du haricot, des cultures maraîchères des serres du Souss. Sur les photos de validation, il atteint un <b>mAP50 de ${fmt(V.map50, 3)}</b> (mAP50-95 ${fmt(V.map50_95, 3)}).</p>
+     <p class="muted">Les trois classes tomate sont presque parfaites, car leurs photos ressemblent à des images de laboratoire (une feuille par image) : il faut s'attendre à moins bien sur des photos prises au champ. Les deux classes haricot sont les plus faibles. Le modèle ne couvre pas encore les agrumes.</p>
+     <p class="muted">Pour analyser une photo : <code>python app.py</code> (application d'upload avec les boîtes, la maladie et la confiance). Les poids sont téléchargés depuis Hugging Face au démarrage.</p></div>
+     <div><h3>mAP50 par classe (validation)</h3>${visionRows}</div></div>`
+  : `<p>En attente du modèle de diagnostic.</p>`;
 
 // Réel / simulé
 const truth = [
@@ -336,7 +344,7 @@ const truth = [
   ['Risque de maladies', 'sim', 'Règles climatiques de démonstration, sans alertes de terrain pour les valider.'],
   ['Rendement', 'sim', 'Rang de vigueur relatif seulement, pas de tonnes : aucune donnée de récolte.'],
   ['Assistant agronomique', 'sim', 'Recherche dans 10 fiches rédigées pour la démo, sans modèle de langage.'],
-  ['Diagnostic par photo', V.installed ? 'real' : 'sim', V.installed ? 'Modèle entraîné sur un jeu public de photos d\'agrumes (Pakistan), pas encore sur des photos marocaines.' : 'En attente du modèle YOLO / RT-DETR entraîné sur Kaggle.'],
+  ['Diagnostic par photo', 'real', 'Détecteur YOLO11m entraîné sur Kaggle (fraisier, tomate, haricot) ; validé sur des photos publiques, pas encore sur des photos marocaines.'],
 ];
 $('truth').innerHTML = truth.map(([a, k, t]) => `<tr><td>${esc(a)}</td><td><span class="tag ${k}">${k === 'real' ? 'réel' : 'simulé / démo'}</span></td><td>${esc(t)}</td></tr>`).join('');
 $('foot').innerHTML = `Prototype AgriSense AI · généré le ${esc(S.generated_at)} · Sentinel-2 : Copernicus (ESA), via AWS Open Data · Météo : NASA POWER. Les recommandations sont des aides à la décision à valider par un agronome.`;

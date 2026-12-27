@@ -1,2 +1,4 @@
-# Optionnel : diagnostic par photo (YOLO11 / RT-DETR)
+# Diagnostic par photo (YOLO11m) et application d'upload
 ultralytics>=8.3
+huggingface_hub>=0.24
+gradio>=4.40

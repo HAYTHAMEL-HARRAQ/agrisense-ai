@@ -1,0 +1,23 @@
+{
+  "model": "YOLO11m (Ultralytics), détection",
+  "hf_repo": "HTMHRQ/agrisense-yolo11m",
+  "weights": "best.pt",
+  "trained_on": "Kaggle, GPU Tesla T4, 100 époques (1,47 h), Ultralytics 8.4.262",
+  "parameters": 20039284,
+  "inference_ms_t4": 4.6,
+  "validation": {"images": 1416, "instances": 3193, "precision": 0.917, "recall": 0.886, "map50": 0.917, "map50_95": 0.753},
+  "classes": [
+    {"name": "Beans_Angular_LeafSpot", "images": 83, "instances": 277, "precision": 0.72, "recall": 0.711, "map50": 0.693, "map50_95": 0.438},
+    {"name": "Beans_Rust", "images": 97, "instances": 463, "precision": 0.823, "recall": 0.825, "map50": 0.873, "map50_95": 0.614},
+    {"name": "Strawberry_Angular_LeafSpot", "images": 166, "instances": 193, "precision": 0.936, "recall": 0.902, "map50": 0.958, "map50_95": 0.762},
+    {"name": "Strawberry_Anthracnose_Fruit_Rot", "images": 47, "instances": 85, "precision": 0.937, "recall": 0.881, "map50": 0.919, "map50_95": 0.713},
+    {"name": "Strawberry_Blossom_Blight", "images": 104, "instances": 161, "precision": 0.988, "recall": 0.981, "map50": 0.999, "map50_95": 0.895},
+    {"name": "Strawberry_Gray_Mold", "images": 192, "instances": 200, "precision": 0.937, "recall": 0.92, "map50": 0.939, "map50_95": 0.673},
+    {"name": "Strawberry_Leaf_Spot", "images": 199, "instances": 779, "precision": 0.93, "recall": 0.861, "map50": 0.927, "map50_95": 0.831},
+    {"name": "Strawberry_Powdery_Mildew_Fruit", "images": 77, "instances": 151, "precision": 0.902, "recall": 0.793, "map50": 0.848, "map50_95": 0.687},
+    {"name": "Strawberry_Powdery_Mildew_Leaf", "images": 155, "instances": 584, "precision": 0.853, "recall": 0.763, "map50": 0.862, "map50_95": 0.735},
+    {"name": "Tomato_Blight", "images": 100, "instances": 100, "precision": 0.986, "recall": 0.99, "map50": 0.988, "map50_95": 0.863},
+    {"name": "Tomato_Leaf_Mold", "images": 101, "instances": 101, "precision": 0.994, "recall": 1.0, "map50": 1.0, "map50_95": 0.882},
+    {"name": "Tomato_Spider_Mites", "images": 99, "instances": 99, "precision": 0.995, "recall": 1.0, "map50": 1.0, "map50_95": 0.946}
+  ]
+}
