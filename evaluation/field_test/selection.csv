@@ -1,0 +1,32 @@
+split,filename,plantdoc_class
+TEST,black_leaf_mold_in_zina_tina.jpg,Tomato mold leaf
+TEST,fungus-univ-of-minnesoeta.jpg,Tomato mold leaf
+TEST,49%20Leafmold%20Bottom.jpg,Tomato mold leaf
+TEST,50%20Leafmold%20Top.jpg,Tomato mold leaf
+TEST,BIGSD.jpg,Tomato mold leaf
+TEST,dscn6689.jpg,Tomato mold leaf
+TEST,bugs-and-blight-061.jpg,Tomato Early blight leaf
+TEST,earlyblight21_.jpg,Tomato Early blight leaf
+TEST,1234080-Early-Blight.jpg,Tomato Early blight leaf
+TEST,tomato_early-blight_01_zoom.jpg,Tomato Early blight leaf
+TEST,100983448.jpg,Tomato Early blight leaf
+TEST,dscn3175.jpg,Tomato Early blight leaf
+TEST,E%29Tomato-late-blight-foliar.jpg,Tomato leaf late blight
+TEST,636368370164094909-late-blight-15-.jpg,Tomato leaf late blight
+TEST,18c.jpg,Tomato leaf late blight
+TEST,late_blight_tomato_leaf_spore1x1200.jpg,Tomato leaf late blight
+TEST,image.jpg,Tomato leaf late blight
+TEST,LateBlt09_06.jpg,Tomato leaf late blight
+TEST,early-blight-septoria-ls-fig-3.jpg,Tomato Septoria leaf spot
+TEST,2septoria-tomato.jpg,Tomato Septoria leaf spot
+TEST,6134794031202304.jpeg.jpg,Tomato Septoria leaf spot
+TEST,2013-08-20-06.jpg,Tomato leaf
+TEST,Tomato59.JPG.jpg,Tomato leaf
+TEST,1684.jpg,Tomato leaf
+TEST,90e2c0.jpg,Tomato leaf
+TEST,wild-strawberry-leaf-top-view-rotated-KTBXCY.jpg,Strawberry leaf
+TEST,strawberry-leaves-isolated-white-34722259.jpg,Strawberry leaf
+TEST,strawberry-leaf--stock-photo-1431216.jpg,Strawberry leaf
+TEST,strawberry-leaves-collection-white-background-36684676.jpg,Strawberry leaf
+TRAIN,SpotSpeckBlightMite-1l4v879.jpg,Tomato two spotted spider mites leaf
+TRAIN,comparing-diseases-4-canker-tomato-1y51ejs.jpg,Tomato two spotted spider mites leaf

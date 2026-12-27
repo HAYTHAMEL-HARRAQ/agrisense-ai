@@ -19,7 +19,7 @@ AgriSense AI repère les vergers d'agrumes autour de Taroudant à partir d'image
 | Risque de maladies à 7 jours | Alternariose, gommose à Phytophthora, acarien tétranyque | **Démo** : règles climatiques non validées sur le terrain |
 | Rendement | Rang de vigueur sur 12 mois | **Démo** : pas de tonnes, faute de données de récolte |
 | Assistant agronomique | Réponses en français et en darija à partir de 10 fiches | **Démo** : sans modèle de langage |
-| Diagnostic par photo | Détecteur YOLO11m : 12 maladies du fraisier, de la tomate et du haricot, avec application d'upload | **Réel** : entraîné sur Kaggle, mAP50 0,917 en validation |
+| Diagnostic par photo | Détecteur YOLO11m : 12 maladies du fraisier, de la tomate et du haricot, avec application d'upload | **Réel** : mAP50 0,917 en validation, mais 1 bonne réponse sur 20 sur des photos de tomates au champ |
 | Tableau de bord coopérative | Carte, synthèse, plan d'eau total, tableau des parcelles | Agrège tout ce qui précède |
 
 ## Démarrer
@@ -130,6 +130,8 @@ Résultats sur le jeu de validation (1 416 images, 3 193 objets) : **précision 
 - **Tomate :** les trois classes sont presque parfaites, avec un seul objet par image. Ces photos ressemblent à des images de laboratoire (une feuille sur un fond uni), donc le score sur des photos prises au champ sera probablement plus bas.
 - **Haricot :** ce sont les classes les plus faibles, surtout la tache anguleuse (mAP50 0,69). Plus d'images de haricot ou une augmentation plus forte aideraient le plus.
 - **Terrain :** le modèle n'a pas encore vu de photos marocaines. Quelques centaines de photos prises dans les serres du Souss seraient la meilleure validation.
+
+**Test sur photos de terrain (27 décembre 2026).** Sur 31 photos réelles du jeu PlantDoc, jamais vues à l'entraînement, le modèle ne reconnaît la bonne maladie de la tomate qu'une fois sur 20 : dans 17 cas, il annonce une maladie du fraisier ou du haricot, souvent avec une confiance de 0,6 à 0,9. Il déclenche aussi 7 fausses alertes sur 11 photos sans maladie connue. Il a appris le type de photo (laboratoire pour la tomate, terrain pour le fraisier et le haricot) plus que la maladie : les scores tomate de validation ne valent pas pour le terrain. Détails, images annotées et pistes dans [evaluation/field_test](evaluation/field_test/README.md). Les classes haricot et fraisier n'ont pas pu être testées sur des photos indépendantes.
 
 Le notebook `kaggle/agrisense_leaf_disease.ipynb` reste disponible pour entraîner un second modèle, de classification des maladies des agrumes, sur le jeu public de Rauf et al. (2019).
 

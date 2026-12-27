@@ -142,7 +142,7 @@ def annotate(image, result: dict):
         x0, y0, x1, y1 = d["xyxy"]
         color = CROP_COLORS.get(d["crop"], (63, 157, 90))
         draw.rectangle([x0, y0, x1, y1], outline=color, width=max(2, img.width // 250))
-        text = f"{d['label']} {d['confidence']:.0%}"
+        text = f"{d['crop']} : {d['label']} {d['confidence']:.0%}" if d["crop"] else f"{d['label']} {d['confidence']:.0%}"
         tw, th = draw.textbbox((0, 0), text, font=font)[2:]
         ty = y0 - th - 4 if y0 - th - 4 > 0 else y0
         draw.rectangle([x0, ty, x0 + tw + 8, ty + th + 4], fill=color)
