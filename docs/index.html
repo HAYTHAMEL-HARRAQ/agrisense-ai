@@ -328,7 +328,7 @@ const visionRows = (V.per_class || []).slice().sort((a, b) => a.map50 - b.map50)
 }).join('');
 $('vision').innerHTML = V.per_class
   ? `<div class="grid2"><div><p>Un détecteur <b>YOLO11m</b> entraîné sur Kaggle (100 époques) repère 12 maladies du fraisier, de la tomate et du haricot, des cultures maraîchères des serres du Souss. Sur les photos de validation, il atteint un <b>mAP50 de ${fmt(V.map50, 3)}</b> (mAP50-95 ${fmt(V.map50_95, 3)}).</p>
-     <p class="muted">Attention : sur 20 photos de tomates malades prises au champ (jeu PlantDoc), il n'a reconnu la bonne maladie qu'une fois, et a souvent annoncé une maladie du fraisier ou du haricot. Les classes tomate de l'entraînement sont des photos de laboratoire : leurs scores ne valent pas pour le terrain. Le modèle ne couvre pas encore les agrumes.</p>
+     <p class="muted">Attention : sur 20 photos de tomates malades prises au champ (jeu PlantDoc), il n'a reconnu la bonne maladie qu'une fois, et a souvent annoncé une maladie du fraisier ou du haricot. Les classes tomate de l'entraînement sont des photos de laboratoire : leurs scores ne valent pas pour le terrain. Il annonce aussi une maladie sur les feuilles saines et sur les feuilles d'agrumes, car il n'a pas de classe « saine ».</p>
      <p class="muted">Pour analyser une photo : <code>python app.py</code> (application d'upload avec les boîtes, la maladie et la confiance). Les poids sont téléchargés depuis Hugging Face au démarrage.</p></div>
      <div><h3>mAP50 par classe (validation)</h3>${visionRows}</div></div>`
   : `<p>En attente du modèle de diagnostic.</p>`;

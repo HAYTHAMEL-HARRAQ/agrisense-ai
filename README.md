@@ -133,6 +133,8 @@ Résultats sur le jeu de validation (1 416 images, 3 193 objets) : **précision 
 
 **Test sur photos de terrain (27 décembre 2026).** Sur 31 photos réelles du jeu PlantDoc, jamais vues à l'entraînement, le modèle ne reconnaît la bonne maladie de la tomate qu'une fois sur 20 : dans 17 cas, il annonce une maladie du fraisier ou du haricot, souvent avec une confiance de 0,6 à 0,9. Il déclenche aussi 7 fausses alertes sur 11 photos sans maladie connue. Il a appris le type de photo (laboratoire pour la tomate, terrain pour le fraisier et le haricot) plus que la maladie : les scores tomate de validation ne valent pas pour le terrain. Détails, images annotées et pistes dans [evaluation/field_test](evaluation/field_test/README.md). Les classes haricot et fraisier n'ont pas pu être testées sur des photos indépendantes.
 
+**Test sur gros plans de feuilles (31 décembre 2026).** Sur 92 feuilles seules, le modèle reconnaît bien les maladies de la tomate sur fond uni (30 sur 32, photos PlantVillage qui ont peut-être servi à l'entraînement), mais il annonce une maladie, presque toujours de la tomate, sur les 30 feuilles qui n'en ont pas : tomates et fraisiers sains, et feuilles d'agrumes. Sur des feuilles découpées dans des photos de terrain, il a raison 2 fois sur 18. Faute de classe « saine », il ne sait pas dire qu'une feuille va bien. Détails dans [evaluation/leaf_test](evaluation/leaf_test/README.md).
+
 Le notebook `kaggle/agrisense_leaf_disease.ipynb` reste disponible pour entraîner un second modèle, de classification des maladies des agrumes, sur le jeu public de Rauf et al. (2019).
 
 ## Prochaines étapes

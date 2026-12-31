@@ -1,0 +1,14 @@
+source,groupe,correct,correct (rien signalé),fausse alerte,manqué,mauvaise maladie,photos
+PlantDoc (recadré),"Fraisier, saine",0,3,3,0,0,6
+PlantDoc (recadré),"Tomate, alternariose",1,0,0,0,5,6
+PlantDoc (recadré),"Tomate, cladosporiose",0,0,0,1,5,6
+PlantDoc (recadré),"Tomate, mildiou",1,0,0,0,5,6
+PlantDoc (recadré),"Tomate, saine",0,2,4,0,0,6
+PlantVillage,"Agrumes, greening (culture absente du modèle)",0,0,8,0,0,8
+PlantVillage,"Fraisier, brûlure des feuilles (absente du modèle)",0,0,6,0,0,6
+PlantVillage,"Fraisier, saine",0,0,8,0,0,8
+PlantVillage,"Tomate, acariens",8,0,0,0,0,8
+PlantVillage,"Tomate, alternariose",8,0,0,0,0,8
+PlantVillage,"Tomate, cladosporiose",8,0,0,0,0,8
+PlantVillage,"Tomate, mildiou",6,0,0,0,2,8
+PlantVillage,"Tomate, saine",0,0,8,0,0,8
